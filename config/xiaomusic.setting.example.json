@@ -1,0 +1,17 @@
+{
+  "_comment": "XiaoMusic 推荐设置示例（不下载存盘 + 适老电台网络歌单 + DeepSeek 语音口令插件）",
+  "disable_download": true,
+  "music_list_url": "http://xiaoai-web:8080/api/xiaomusic/playlist.json",
+  "disable_httpauth": false,
+  "httpauth_username": "admin",
+  "httpauth_password": "change_me_strong_password",
+  "hostname": "http://YOUR_SERVER_IP",
+  "port": 8090,
+  "public_port": 58090,
+  "active_cmd": "play,stop,play_music_list,exec",
+  "user_key_word_dict": {
+    "问问DeepSeek": "exec#ask_deepseek(\"请用简短通俗的话告诉我今天天气变化要注意什么\")",
+    "问问助手": "exec#ask_deepseek(\"请用温和简短的话安慰并问候家里的老人\")",
+    "测试问答": "exec#httpget(\"http://xiaoai-web:8080/api/deepseek/hook?q=今天适合吃什么清淡养生的食物&speak=1\")"
+  }
+}

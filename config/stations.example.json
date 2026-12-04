@@ -1,0 +1,25 @@
+[
+  {
+    "id": "zgzs",
+    "name": "中国之声",
+    "description": "中央人民广播电台中国之声（主/备公网直播流）",
+    "format": "auto",
+    "demo_freq_hz": 440.0,
+    "urls": [
+      "http://ngcdn001.cnr.cn/live/zgzs/index.m3u8",
+      "http://ngcdn002.cnr.cn/live/zgzs/index.m3u8",
+      "https://lhttp.qtfm.cn/live/15318317/64k.mp3"
+    ]
+  },
+  {
+    "id": "czxq",
+    "name": "潮州戏曲",
+    "description": "潮州戏曲广播（FM103.1 主/备公网直播流，支持自定义替换为私有/本地流）",
+    "format": "auto",
+    "demo_freq_hz": 523.25,
+    "urls": [
+      "http://ls.qingting.fm/live/4595.m3u8",
+      "https://lhttp.qtfm.cn/live/4595/64k.mp3"
+    ]
+  }
+]

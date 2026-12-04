@@ -1,0 +1,71 @@
+services:
+  xiaoai-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xiaoai-web
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 1.0
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - ./config:/app/config:ro
+    environment:
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8080
+      - TZ=Asia/Shanghai
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - xiaoai-net
+
+  xiaomusic:
+    # 若拉取较慢，可替换为国内镜像或 hanxi/xiaomusic:latest
+    image: docker.hanxi.cc/hanxi/xiaomusic:latest
+    container_name: xiaomusic
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${XIAOMUSIC_PUBLIC_PORT:-58090}:8090"
+    environment:
+      - TZ=Asia/Shanghai
+      # 核心：严格不下载音频到本地磁盘
+      - XIAOMUSIC_DISABLE_DOWNLOAD=true
+      # 自动拉取 Web 服务提供的适老电台网络歌单
+      - XIAOMUSIC_MUSIC_LIST_URL=http://xiaoai-web:8080/api/xiaomusic/playlist.json
+      - XIAOMUSIC_PORT=8090
+      - XIAOMUSIC_PUBLIC_PORT=${XIAOMUSIC_PUBLIC_PORT:-58090}
+      - XIAOMUSIC_HOSTNAME=${XIAOMUSIC_HOSTNAME:-http://YOUR_SERVER_IP}
+      - XIAOMUSIC_DISABLE_HTTPAUTH=${XIAOMUSIC_DISABLE_HTTPAUTH:-false}
+      - XIAOMUSIC_HTTPAUTH_USERNAME=${XIAOMUSIC_HTTPAUTH_USERNAME:-admin}
+      - XIAOMUSIC_HTTPAUTH_PASSWORD=${XIAOMUSIC_HTTPAUTH_PASSWORD:-change_me_strong_password}
+      - MI_USER=${MI_USER:-}
+      - MI_PASS=${MI_PASS:-}
+      - MI_DID=${MI_DID:-}
+    volumes:
+      - ./xiaomusic_conf:/app/conf
+      - ./xiaomusic_plugins/ask_deepseek.py:/app/plugins/ask_deepseek.py:ro
+    # 使用 tmpfs 内存盘挂载 /app/music，从物理层杜绝音频文件写入云盘
+    tmpfs:
+      - /app/music:size=16m
+    depends_on:
+      xiaoai-web:
+        condition: service_healthy
+    networks:
+      - xiaoai-net
+
+networks:
+  xiaoai-net:
+    driver: bridge

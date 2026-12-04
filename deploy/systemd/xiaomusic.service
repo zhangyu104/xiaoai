@@ -1,0 +1,20 @@
+[Unit]
+Description=XiaoMusic Service (No-Download Streaming Mode for LX04)
+After=network-online.target xiaoai-web.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/xiaoai
+EnvironmentFile=/opt/xiaoai/.env
+Environment=XIAOMUSIC_DISABLE_DOWNLOAD=true
+Environment=XIAOMUSIC_PORT=58090
+Environment=XIAOMUSIC_MUSIC_LIST_URL=http://127.0.0.1:8080/api/xiaomusic/playlist.json
+ExecStart=/opt/xiaoai/.venv/bin/xiaomusic --config /opt/xiaoai/xiaomusic_conf/setting.json
+Restart=always
+RestartSec=5
+MemoryMax=512M
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target

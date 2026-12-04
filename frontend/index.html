@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="小爱触屏音箱 LX04 适老化日历与网络收音机界面">
+  <title>适老日历收音机</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="screen-stage" aria-label="适老化日历与网络收音机主屏">
+    <!-- 左侧信息卡片：仅展示公历星期、农历节气、天气与温度范围 -->
+    <section id="info-card" class="info-card" aria-label="今日日历与天气信息">
+      <div class="info-row info-row--gregorian">
+        <h1 id="date-gregorian" class="gregorian-text">正在加载日期</h1>
+      </div>
+
+      <div class="info-divider" aria-hidden="true"></div>
+
+      <div class="info-row info-row--lunar">
+        <p id="date-lunar" class="lunar-text">正在获取农历节气</p>
+      </div>
+
+      <div class="info-divider" aria-hidden="true"></div>
+
+      <div class="info-row info-row--weather">
+        <div id="weather-icon" class="weather-icon" aria-hidden="true"></div>
+        <p id="weather-text" class="weather-text">正在获取天气</p>
+      </div>
+    </section>
+
+    <!-- 右侧 3 个等高等距同圆角大按钮 -->
+    <aside class="controls-col" aria-label="网络收音机控制区">
+      <button
+        id="btn-station-zgzs"
+        type="button"
+        class="control-btn station-btn"
+        data-station-id="zgzs"
+        aria-pressed="false"
+      >
+        <span class="btn-icon speaker-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+            <path class="wave-inner" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path class="wave-outer" d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
+          </svg>
+        </span>
+        <span class="btn-label">中国之声</span>
+      </button>
+
+      <button
+        id="btn-station-czxq"
+        type="button"
+        class="control-btn station-btn"
+        data-station-id="czxq"
+        aria-pressed="false"
+      >
+        <span class="btn-icon speaker-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+            <path class="wave-inner" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path class="wave-outer" d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
+          </svg>
+        </span>
+        <span class="btn-label">潮州戏曲</span>
+      </button>
+
+      <button
+        id="btn-play-toggle"
+        type="button"
+        class="control-btn toggle-btn"
+        data-playing="false"
+        aria-pressed="false"
+      >
+        <span id="toggle-icon" class="btn-icon toggle-icon" aria-hidden="true"></span>
+        <span id="toggle-label" class="btn-label">播放</span>
+      </button>
+    </aside>
+  </main>
+
+  <audio id="radio-audio" preload="none"></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>
