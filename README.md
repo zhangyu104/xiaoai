@@ -19,7 +19,7 @@
 3. **零落盘音频流中转**：支持 HLS (`.m3u8`) 通过内存管道转码为 HTTP MP3 流（断开即销毁 `ffmpeg` 子进程）及直接音频流代理，不向云盘写入任何音频文件。
 4. **XiaoMusic + DeepSeek 整合**：
    - 自动提供 `/api/xiaomusic/playlist.json`（`type: "radio"`），XiaoMusic 容器启用 `XIAOMUSIC_DISABLE_DOWNLOAD=true` 且将 `/app/music` 挂载为 16MB `tmpfs`。
-   - 内置 `/api/deepseek/ask` 与 XiaoMusic 插件 [ask_deepseek.py](file:///home/antigravity/zhangyu104/xiaoai/xiaomusic_plugins/ask_deepseek.py)，自动将回答精简为温和口语纯文本，支持直接调用 LX04 TTS 播报。
+   - 内置 `/api/deepseek/ask` 与 XiaoMusic 插件 [ask_deepseek.py](xiaomusic_plugins/ask_deepseek.py)，自动将回答精简为温和口语纯文本，支持直接调用 LX04 TTS 播报。
 
 ---
 
@@ -132,5 +132,5 @@ sudo bash deploy/install_systemd.sh
 
 ## 详细文档
 
-- [系统架构与 2核2G 部署说明](file:///home/antigravity/zhangyu104/xiaoai/docs/ARCHITECTURE.md)
-- [今晚回家接入 LX04 联调清单](file:///home/antigravity/zhangyu104/xiaoai/docs/TONIGHT_LX04_CHECKLIST.md)
+- [系统架构与 2核2G 部署说明](docs/ARCHITECTURE.md)
+- [今晚回家接入 LX04 联调清单](docs/TONIGHT_LX04_CHECKLIST.md)

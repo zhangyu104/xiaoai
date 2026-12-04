@@ -44,7 +44,7 @@
   ```env
   DEEPSEEK_API_KEY=sk-<你的真实DeepSeek密钥>
   ```
-- **天气参数**：默认使用免 Key 的 `openmeteo`（默认坐标为潮州 `23.6569, 116.6226`）。若需使用和风天气/高德天气，修改 `WEATHER_PROVIDER` 和 `WEATHER_API_KEY` 即可。
+- **天气参数**：默认使用免 Key 的 `openmeteo`（默认坐标为广州天河 `23.1246, 113.3619`）。若需使用和风天气/高德天气，修改 `WEATHER_PROVIDER` 和 `WEATHER_API_KEY` 即可。
 
 ---
 

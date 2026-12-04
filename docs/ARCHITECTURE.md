@@ -70,6 +70,6 @@ flowchart LR
 1. **API 网关**：`POST /api/deepseek/ask` 与 `GET /api/deepseek/hook?q=...&speak=1`
    - 使用适老化 System Prompt，限制回复长度（默认 `DEEPSEEK_MAX_CHARS=120`），并自动清理 Markdown 符号（`*`、`#`、列表编号等），输出温和自然的纯口语文本，防止小爱 TTS 读出“星号、井号”等杂音。
    - 当 `speak=true` 且配置好 `MI_DID` 后，自动调用 XiaoMusic `/playtts` 让 LX04 朗读回复。
-2. **XiaoMusic 自定义语音口令插件**：仓库自带 [ask_deepseek.py](file:///home/antigravity/zhangyu104/xiaoai/xiaomusic_plugins/ask_deepseek.py)，已自动挂载到 XiaoMusic 容器 `/app/plugins/ask_deepseek.py`。
-   - 只需在 XiaoMusic Web 控制台将 `user_key_word_dict` 加入配置（参考 [xiaomusic.setting.example.json](file:///home/antigravity/zhangyu104/xiaoai/config/xiaomusic.setting.example.json)），对音箱喊出对应口令即可触发 DeepSeek 问答并 TTS 播报。
+2. **XiaoMusic 自定义语音口令插件**：仓库自带 [ask_deepseek.py](xiaomusic_plugins/ask_deepseek.py)，已自动挂载到 XiaoMusic 容器 `/app/plugins/ask_deepseek.py`。
+   - 只需在 XiaoMusic Web 控制台将 `user_key_word_dict` 加入配置（参考 [xiaomusic.setting.example.json](config/xiaomusic.setting.example.json)），对音箱喊出对应口令即可触发 DeepSeek 问答并 TTS 播报。
 3. **可选扩展（连续自由对话）**：如果后续希望“不预设关键词、任何一句话都走 DeepSeek”，可在 2G 内存允许范围内或搭配家用路由额外开启 `xiaogpt` / `mi-gpt`（只需指向同一个 DeepSeek Key）。

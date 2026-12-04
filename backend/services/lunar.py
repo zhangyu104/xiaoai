@@ -6,7 +6,7 @@ import datetime as dt
 import math
 from functools import lru_cache
 from typing import Dict, List, Optional, Tuple
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 # 1900-2100 年农历压缩数据表（每年 20 bit：
 # bit 0..3: 闰月月份 (0 表示无闰月)
@@ -243,6 +243,17 @@ def get_solar_term_info(target_date: dt.date) -> Tuple[Optional[str], str]:
     return today_term, current_term
 
 
+def _resolve_today_in_timezone(timezone_name: str) -> dt.date:
+    """安全获取指定时区的当前日期，Windows 缺失 tzdata 时提供 Asia/Shanghai 兜底。"""
+    try:
+        return dt.datetime.now(ZoneInfo(timezone_name)).date()
+    except ZoneInfoNotFoundError:
+        if timezone_name == "Asia/Shanghai":
+            tz = dt.timezone(dt.timedelta(hours=8))
+            return dt.datetime.now(tz).date()
+        return dt.datetime.now().date()
+
+
 def build_calendar_info(
     target_date: Optional[dt.date] = None,
     timezone_name: str = "Asia/Shanghai",
@@ -250,7 +261,7 @@ def build_calendar_info(
 ) -> Dict[str, object]:
     """构建适老化日历信息（严格不含任何时分秒字段）。"""
     if target_date is None:
-        target_date = dt.datetime.now(ZoneInfo(timezone_name)).date()
+        target_date = _resolve_today_in_timezone(timezone_name)
 
     weekday_text = WEEKDAY_NAMES[target_date.weekday()]
     gregorian_text = f"{target_date.month}月{target_date.day}日 {weekday_text}"
