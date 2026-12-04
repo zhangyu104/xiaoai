@@ -26,8 +26,8 @@
         </div>
       </div>
 
-      <!-- 右侧黑胶光碟交互区：支持左右滑动切台与点击切换 -->
-      <aside id="vinyl-dock" class="vinyl-dock" aria-label="黑胶网络收音机，支持左右滑动切换电台">
+      <!-- 右侧黑胶光碟交互区：支持左右滑动切台 -->
+      <aside id="vinyl-dock" class="vinyl-dock" aria-label="黑胶网络收音机，左右滑动切换中国之声与潮州戏曲">
         <div id="vinyl-disc" class="vinyl-disc" data-station-id="zgzs" data-playing="false">
           <!-- 旋转黑胶唱片纹理层 -->
           <div id="vinyl-rotor" class="vinyl-rotor" aria-hidden="true">
@@ -48,18 +48,8 @@
           <!-- 静止柔和反光高光层 -->
           <div class="vinyl-sheen" aria-hidden="true"></div>
 
-          <!-- 中央米白圆心标签：副台快切 + 播放/暂停大按钮 + 状态文案 -->
+          <!-- 中央米白圆心标签：播放/暂停大按钮 + 状态文案 -->
           <div class="vinyl-label">
-            <button
-              id="btn-alt-station"
-              type="button"
-              class="alt-station-btn"
-              data-station-id="czxq"
-              aria-label="切换至潮州戏曲"
-            >
-              <span id="alt-station-label">潮州戏曲</span>
-            </button>
-
             <button
               id="btn-play-toggle"
               type="button"
@@ -75,31 +65,6 @@
         </div>
       </aside>
     </section>
-
-    <!-- 底部极简光碟指示器与滑动提示 -->
-    <nav class="disc-nav" aria-label="电台光碟切换">
-      <div class="disc-dots" role="tablist" aria-label="电台列表">
-        <button
-          id="dot-zgzs"
-          type="button"
-          class="disc-dot is-current"
-          data-station-id="zgzs"
-          role="tab"
-          aria-selected="true"
-          aria-label="中国之声"
-        ></button>
-        <button
-          id="dot-czxq"
-          type="button"
-          class="disc-dot"
-          data-station-id="czxq"
-          role="tab"
-          aria-selected="false"
-          aria-label="潮州戏曲"
-        ></button>
-      </div>
-      <span class="swipe-hint">左右滑动切换电台</span>
-    </nav>
   </main>
 
   <audio id="radio-audio" preload="none"></audio>

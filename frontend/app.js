@@ -7,12 +7,12 @@
   ];
 
   var ICON_PLAY =
-    '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">' +
+    '<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">' +
     '<path d="M8 5.2c0-.85.94-1.36 1.67-.9l10.2 6.3c.68.42.68 1.38 0 1.8l-10.2 6.3c-.73.45-1.67-.06-1.67-.9V5.2z"></path>' +
     "</svg>";
 
   var ICON_PAUSE =
-    '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">' +
+    '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">' +
     '<rect x="6" y="4.5" width="4.4" height="15" rx="1.6"></rect>' +
     '<rect x="13.6" y="4.5" width="4.4" height="15" rx="1.6"></rect>' +
     "</svg>";
@@ -108,12 +108,9 @@
   var vinylDockEl = document.getElementById("vinyl-dock");
   var vinylDiscEl = document.getElementById("vinyl-disc");
   var discStationNameEl = document.getElementById("disc-station-name");
-  var altStationBtn = document.getElementById("btn-alt-station");
-  var altStationLabelEl = document.getElementById("alt-station-label");
   var playToggleBtn = document.getElementById("btn-play-toggle");
   var toggleIconEl = document.getElementById("toggle-icon");
   var playStatusTextEl = document.getElementById("play-status-text");
-  var dotButtons = document.querySelectorAll(".disc-dot");
   var audioEl = document.getElementById("radio-audio");
 
   var isDemoMode = window.location.search.indexOf("demo=1") !== -1;
@@ -259,32 +256,15 @@
 
   function renderDiscVisuals(stationId, isPlaying) {
     var current = getStationMeta(stationId);
-    var alt = getAltStationMeta(current.id);
 
     vinylDiscEl.setAttribute("data-station-id", current.id);
     vinylDiscEl.setAttribute("data-playing", isPlaying ? "true" : "false");
     discStationNameEl.textContent = current.name;
 
-    altStationBtn.setAttribute("data-station-id", alt.id);
-    altStationBtn.setAttribute("aria-label", "切换至" + alt.name);
-    altStationLabelEl.textContent = alt.name;
-
     playToggleBtn.setAttribute("data-playing", isPlaying ? "true" : "false");
     playToggleBtn.setAttribute("aria-label", (isPlaying ? "暂停" : "播放") + current.name);
     toggleIconEl.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
     playStatusTextEl.textContent = isPlaying ? "正在播放..." : "点击播放";
-
-    for (var i = 0; i < dotButtons.length; i += 1) {
-      var dot = dotButtons[i];
-      var isCur = dot.getAttribute("data-station-id") === current.id;
-      if (isCur) {
-        dot.classList.add("is-current");
-        dot.setAttribute("aria-selected", "true");
-      } else {
-        dot.classList.remove("is-current");
-        dot.setAttribute("aria-selected", "false");
-      }
-    }
   }
 
   function renderRadioState(radioState) {
@@ -417,7 +397,6 @@
     if (state.isSwitching) {
       return;
     }
-    // 点击中心按钮或副台按钮时不抢占点击交互
     if (target && target.closest && target.closest("button")) {
       return;
     }
@@ -490,25 +469,6 @@
     playToggleBtn.addEventListener("click", function () {
       togglePlayPause();
     });
-
-    altStationBtn.addEventListener("click", function () {
-      var targetId = altStationBtn.getAttribute("data-station-id");
-      switchStation(targetId, "left");
-    });
-
-    for (var i = 0; i < dotButtons.length; i += 1) {
-      (function (dot) {
-        dot.addEventListener("click", function () {
-          var targetId = dot.getAttribute("data-station-id");
-          if (targetId && targetId !== state.stationId) {
-            var dir = getStationIndex(targetId) > getStationIndex(state.stationId) ? "left" : "right";
-            switchStation(targetId, dir);
-          } else if (!state.isPlaying) {
-            togglePlayPause();
-          }
-        });
-      })(dotButtons[i]);
-    }
 
     // 统一支持触摸与鼠标拖拽（优先 Pointer Events，兼容旧版 WebView Touch Events）
     if (window.PointerEvent) {
