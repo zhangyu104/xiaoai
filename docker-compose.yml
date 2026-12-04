@@ -28,8 +28,8 @@ services:
       - xiaoai-net
 
   xiaomusic:
-    # 若拉取较慢，可替换为国内镜像或 hanxi/xiaomusic:latest
-    image: docker.hanxi.cc/hanxi/xiaomusic:latest
+    # 默认使用 Docker Hub 官方镜像；国内若拉取较慢，可在 .env 设置 XIAOMUSIC_IMAGE 镜像前缀
+    image: ${XIAOMUSIC_IMAGE:-hanxi/xiaomusic:latest}
     container_name: xiaomusic
     restart: unless-stopped
     mem_limit: 512m
