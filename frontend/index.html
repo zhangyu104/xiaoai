@@ -3,79 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="小爱触屏音箱 LX04 适老化日历与网络收音机界面">
+  <meta name="description" content="小爱触屏音箱 LX04 适老化日历与黑胶网络收音机界面">
   <title>适老日历收音机</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <main class="screen-stage" aria-label="适老化日历与网络收音机主屏">
-    <!-- 左侧信息卡片：仅展示公历星期、农历节气、天气与温度范围 -->
-    <section id="info-card" class="info-card" aria-label="今日日历与天气信息">
-      <div class="info-row info-row--gregorian">
-        <h1 id="date-gregorian" class="gregorian-text">正在加载日期</h1>
+    <section class="capsule-stage" aria-label="日历天气与黑胶收音机">
+      <!-- 左侧信息区：仅展示公历星期、农历节气、天气图标与温度范围 -->
+      <div id="info-card" class="info-panel" aria-label="今日日历与天气信息">
+        <div class="info-row info-row--gregorian">
+          <h1 id="date-gregorian" class="gregorian-text">正在加载日期</h1>
+        </div>
+
+        <div class="info-row info-row--lunar">
+          <p id="date-lunar" class="lunar-text">正在获取农历节气</p>
+        </div>
+
+        <div class="info-row info-row--weather">
+          <div id="weather-icon" class="weather-icon" aria-hidden="true"></div>
+          <p id="weather-text" class="weather-text">--°~--°</p>
+        </div>
       </div>
 
-      <div class="info-divider" aria-hidden="true"></div>
+      <!-- 右侧黑胶光碟交互区：支持左右滑动切台与点击切换 -->
+      <aside id="vinyl-dock" class="vinyl-dock" aria-label="黑胶网络收音机，支持左右滑动切换电台">
+        <div id="vinyl-disc" class="vinyl-disc" data-station-id="zgzs" data-playing="false">
+          <!-- 旋转黑胶唱片纹理层 -->
+          <div id="vinyl-rotor" class="vinyl-rotor" aria-hidden="true">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-specular"></div>
+          </div>
 
-      <div class="info-row info-row--lunar">
-        <p id="date-lunar" class="lunar-text">正在获取农历节气</p>
-      </div>
+          <!-- 顶部弧形电台名称（始终正立清晰可读） -->
+          <svg class="disc-arc-svg" viewBox="0 0 332 332" aria-hidden="true">
+            <defs>
+              <path id="disc-arc-path" d="M 56,166 A 110,110 0 0,1 276,166" />
+            </defs>
+            <text class="disc-arc-text">
+              <textPath id="disc-station-name" href="#disc-arc-path" startOffset="50%" text-anchor="middle">中国之声</textPath>
+            </text>
+          </svg>
 
-      <div class="info-divider" aria-hidden="true"></div>
+          <!-- 静止柔和反光高光层 -->
+          <div class="vinyl-sheen" aria-hidden="true"></div>
 
-      <div class="info-row info-row--weather">
-        <div id="weather-icon" class="weather-icon" aria-hidden="true"></div>
-        <p id="weather-text" class="weather-text">正在获取天气</p>
-      </div>
+          <!-- 中央米白圆心标签：副台快切 + 播放/暂停大按钮 + 状态文案 -->
+          <div class="vinyl-label">
+            <button
+              id="btn-alt-station"
+              type="button"
+              class="alt-station-btn"
+              data-station-id="czxq"
+              aria-label="切换至潮州戏曲"
+            >
+              <span id="alt-station-label">潮州戏曲</span>
+            </button>
+
+            <button
+              id="btn-play-toggle"
+              type="button"
+              class="play-toggle-btn"
+              data-playing="false"
+              aria-label="播放中国之声"
+            >
+              <span id="toggle-icon" class="toggle-icon" aria-hidden="true"></span>
+            </button>
+
+            <p id="play-status-text" class="play-status-text" aria-live="polite">点击播放</p>
+          </div>
+        </div>
+      </aside>
     </section>
 
-    <!-- 右侧 3 个等高等距同圆角大按钮 -->
-    <aside class="controls-col" aria-label="网络收音机控制区">
-      <button
-        id="btn-station-zgzs"
-        type="button"
-        class="control-btn station-btn"
-        data-station-id="zgzs"
-        aria-pressed="false"
-      >
-        <span class="btn-icon speaker-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
-            <path class="wave-inner" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
-            <path class="wave-outer" d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
-          </svg>
-        </span>
-        <span class="btn-label">中国之声</span>
-      </button>
-
-      <button
-        id="btn-station-czxq"
-        type="button"
-        class="control-btn station-btn"
-        data-station-id="czxq"
-        aria-pressed="false"
-      >
-        <span class="btn-icon speaker-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
-            <path class="wave-inner" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
-            <path class="wave-outer" d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
-          </svg>
-        </span>
-        <span class="btn-label">潮州戏曲</span>
-      </button>
-
-      <button
-        id="btn-play-toggle"
-        type="button"
-        class="control-btn toggle-btn"
-        data-playing="false"
-        aria-pressed="false"
-      >
-        <span id="toggle-icon" class="btn-icon toggle-icon" aria-hidden="true"></span>
-        <span id="toggle-label" class="btn-label">播放</span>
-      </button>
-    </aside>
+    <!-- 底部极简光碟指示器与滑动提示 -->
+    <nav class="disc-nav" aria-label="电台光碟切换">
+      <div class="disc-dots" role="tablist" aria-label="电台列表">
+        <button
+          id="dot-zgzs"
+          type="button"
+          class="disc-dot is-current"
+          data-station-id="zgzs"
+          role="tab"
+          aria-selected="true"
+          aria-label="中国之声"
+        ></button>
+        <button
+          id="dot-czxq"
+          type="button"
+          class="disc-dot"
+          data-station-id="czxq"
+          role="tab"
+          aria-selected="false"
+          aria-label="潮州戏曲"
+        ></button>
+      </div>
+      <span class="swipe-hint">左右滑动切换电台</span>
+    </nav>
   </main>
 
   <audio id="radio-audio" preload="none"></audio>
